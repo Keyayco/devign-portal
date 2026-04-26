@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Devign Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       LOGIN SCREEN
+  ═══════════════════════════════════════ -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="brand-d">D</span>evign
+      </div>
+      <p class="login-sub">Client Portal</p>
+
+      <div class="field-group">
+        <label>Email</label>
+        <input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email" />
+      </div>
+      <div class="field-group">
+        <label>Password</label>
+        <input id="loginPassword" type="password" placeholder="••••••••" autocomplete="current-password" />
+      </div>
+      <div id="loginError" class="login-error hidden"></div>
+      <button id="loginBtn" class="btn-primary">Sign In</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       APP SHELL (shown after login)
+  ═══════════════════════════════════════ -->
+  <div id="appShell" class="app hidden">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="logo"><span class="brand-d">D</span>evign</div>
+      </div>
+      <div class="topbar-center" id="topbarProject">—</div>
+      <div class="topbar-right">
+        <span id="topbarUser" class="user-badge"></span>
+        <button id="logoutBtn" class="btn-ghost">Out</button>
+      </div>
+    </header>
+
+    <!-- LAYOUT -->
+    <div class="layout">
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar" id="sidebar">
+        <nav class="sidebar-nav">
+          <button class="nav-item active" data-tab="dashboard">
+            <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+            Dashboard
+          </button>
+          <button class="nav-item" data-tab="timeline">
+            <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+            Timeline
+          </button>
+          <button class="nav-item" data-tab="messages">
+            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+            Messages
+          </button>
+          <!-- Agency-only tabs -->
+          <button class="nav-item agency-only hidden" data-tab="manage">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            Manage
+          </button>
+        </nav>
+        <div class="sidebar-footer" id="sidebarProjects"></div>
+      </aside>
+
+      <!-- CONTENT -->
+      <main class="content" id="content">
+
+        <!-- ── DASHBOARD ── -->
+        <section id="tab-dashboard" class="tab active">
+          <div id="alertBanner" class="alert-banner hidden">
+            <svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+            <span id="alertText"></span>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Project Progress</h2>
+              <span id="statusPill" class="pill"></span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="progress-meta">
+              <span id="progressPct"></span>
+              <span id="currentPhase" class="phase-label"></span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Milestones</h2>
+            <div class="milestones" id="milestones"></div>
+          </div>
+
+          <!-- Agency: edit project controls -->
+          <div class="card agency-only hidden" id="agencyControls">
+            <h2>Update Project</h2>
+            <div class="edit-grid">
+              <div class="field-group">
+                <label>Progress %</label>
+                <input id="editProgress" type="number" min="0" max="100" placeholder="65" />
+              </div>
+              <div class="field-group">
+                <label>Current Phase</label>
+                <input id="editPhase" type="text" placeholder="Development" />
+              </div>
+              <div class="field-group full">
+                <label>Alert Message</label>
+                <input id="editAlert" type="text" placeholder="Action required message..." />
+              </div>
+            </div>
+            <button class="btn-primary" id="saveProjectBtn">Save Changes</button>
+          </div>
+        </section>
+
+        <!-- ── TIMELINE ── -->
+        <section id="tab-timeline" class="tab">
+          <div class="card">
+            <h2>Project Timeline</h2>
+            <div class="timeline" id="timelineList"></div>
+          </div>
+
+          <!-- Agency: add event -->
+          <div class="card agency-only hidden">
+            <h2>Add Timeline Event</h2>
+            <div class="edit-grid">
+              <div class="field-group">
+                <label>Date</label>
+                <input id="newEventDate" type="text" placeholder="Apr 25" />
+              </div>
+              <div class="field-group full">
+                <label>Description</label>
+                <input id="newEventDesc" type="text" placeholder="What happened?" />
+              </div>
+            </div>
+            <button class="btn-primary" id="addEventBtn">Add Event</button>
+          </div>
+        </section>
+
+        <!-- ── MESSAGES ── -->
+        <section id="tab-messages" class="tab">
+          <div class="messages-layout">
+            <div class="threads-panel">
+              <div class="threads-header">
+                Threads
+                <button class="btn-icon agency-only hidden" id="newThreadBtn" title="New thread">+</button>
+              </div>
+              <div id="threadList"></div>
+            </div>
+            <div class="chat-panel">
+              <div class="chat-header" id="chatHeader">Select a thread</div>
+              <div class="chat-messages" id="chatMessages"></div>
+              <div class="chat-input">
+                <input id="msgInput" type="text" placeholder="Write a message…" />
+                <button class="btn-send" id="sendMsgBtn">
+                  <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── MANAGE (agency only) ── -->
+        <section id="tab-manage" class="tab">
+          <div class="card">
+            <h2>Create New Client</h2>
+            <div class="edit-grid">
+              <div class="field-group">
+                <label>Name</label>
+                <input id="newClientName" type="text" placeholder="Acme Corp" />
+              </div>
+              <div class="field-group">
+                <label>Email</label>
+                <input id="newClientEmail" type="email" placeholder="client@acme.com" />
+              </div>
+              <div class="field-group">
+                <label>Password</label>
+                <input id="newClientPass" type="password" placeholder="Temporary password" />
+              </div>
+            </div>
+            <button class="btn-primary" id="createClientBtn">Create Client</button>
+            <div id="createClientMsg" class="form-msg hidden"></div>
+          </div>
+
+          <div class="card">
+            <h2>Create New Project</h2>
+            <div class="edit-grid">
+              <div class="field-group">
+                <label>Client</label>
+                <select id="projectClientSelect"></select>
+              </div>
+              <div class="field-group full">
+                <label>Project Title</label>
+                <input id="newProjectTitle" type="text" placeholder="Website Redesign" />
+              </div>
+            </div>
+            <button class="btn-primary" id="createProjectBtn">Create Project</button>
+            <div id="createProjectMsg" class="form-msg hidden"></div>
+          </div>
+
+          <div class="card">
+            <h2>All Clients</h2>
+            <div id="clientList" class="client-list"></div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

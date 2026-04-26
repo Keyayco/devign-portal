@@ -1,0 +1,35 @@
+# ============================================================
+# render.yaml — Devign Portal deployment blueprint
+#
+# Usage: In Render dashboard → "New Blueprint" → point to repo
+# Render reads this file and creates the web service automatically.
+# ============================================================
+
+services:
+  - type: web
+    name: devign-portal
+    runtime: python
+    region: oregon          # change to: frankfurt, singapore, ohio
+    plan: free              # upgrade to "starter" ($7/mo) to avoid spin-down
+
+    # ── Build ───────────────────────────────────────────────
+    buildCommand: pip install -r requirements.txt
+
+    # ── Start ───────────────────────────────────────────────
+    # gunicorn is production-grade — never use Flask dev server in prod.
+    # server.app:app  →  file: server/app.py, variable: app
+    startCommand: gunicorn server.app:app --bind 0.0.0.0:$PORT --workers 2 --timeout 60
+
+    # ── Health check ────────────────────────────────────────
+    healthCheckPath: /health
+
+    # ── Environment variables ───────────────────────────────
+    # DATABASE_URL and JWT_SECRET must be set in Render dashboard.
+    # They are listed here as references (not values) for documentation.
+    envVars:
+      - key: DATABASE_URL
+        sync: false           # set manually in Render → Environment tab
+      - key: JWT_SECRET
+        generateValue: true   # Render auto-generates a secure random string
+      - key: PYTHON_VERSION
+        value: "3.11.0"
